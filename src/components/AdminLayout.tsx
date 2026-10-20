@@ -1,10 +1,10 @@
-import { Home, ListChecks, LogOut, Workflow, FileHeart } from "lucide-react";
+import { Home, ListChecks, LogOut, FileHeart } from "lucide-react";
 import type { ReactNode } from "react";
 import { NavLink, useNavigate } from "react-router-dom";
 import { toast } from "sonner";
 import clsx from "clsx";
 import { supabase } from "../lib/supabase";
-import { Button } from "./ui";
+import { Button, Logo } from "./ui";
 
 const links = [
   { to: "/", label: "Início", icon: Home, end: true },
@@ -23,16 +23,14 @@ export default function AdminLayout({ title, subtitle, actions, children }: { ti
 
   return (
     <div className="min-h-screen">
-      <header className="sticky top-0 z-30 border-b border-slate-200 bg-white/90 backdrop-blur">
-        <div className="mx-auto flex h-14 max-w-6xl items-center justify-between px-4">
+      <header className="sticky top-0 z-30 border-b border-slate-200/70 bg-white/80 backdrop-blur-xl">
+        <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4">
           <div className="flex items-center gap-6">
-            <div className="flex items-center gap-2 font-semibold">
-              <span className="grid h-8 w-8 place-items-center rounded-lg bg-brand-600 text-white">
-                <Workflow className="h-4 w-4" />
-              </span>
+            <div className="flex items-center gap-2.5 font-semibold tracking-tight">
+              <Logo />
               <span className="hidden sm:inline">Automações CRM</span>
             </div>
-            <nav className="flex gap-1">
+            <nav className="flex gap-1 rounded-xl bg-slate-100/70 p-1">
               {links.map(({ to, label, icon: Icon, end }) => (
                 <NavLink
                   key={to}
@@ -40,8 +38,8 @@ export default function AdminLayout({ title, subtitle, actions, children }: { ti
                   end={end}
                   className={({ isActive }) =>
                     clsx(
-                      "flex items-center gap-2 rounded-lg px-3 py-1.5 text-sm font-medium transition-colors",
-                      isActive ? "bg-brand-50 text-brand-700" : "text-slate-600 hover:bg-slate-100",
+                      "flex items-center gap-2 rounded-lg px-3 py-1.5 text-sm font-medium transition-all",
+                      isActive ? "bg-white text-brand-700 shadow-sm" : "text-slate-500 hover:text-slate-900",
                     )
                   }
                 >
@@ -57,11 +55,11 @@ export default function AdminLayout({ title, subtitle, actions, children }: { ti
         </div>
       </header>
 
-      <main className="mx-auto max-w-6xl px-4 py-8">
+      <main className="mx-auto max-w-6xl px-4 py-10">
         <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
           <div>
-            <h1 className="text-2xl font-bold tracking-tight">{title}</h1>
-            {subtitle && <p className="mt-1 text-sm text-slate-500">{subtitle}</p>}
+            <h1 className="text-3xl font-bold tracking-tight text-slate-900">{title}</h1>
+            {subtitle && <p className="mt-1.5 text-sm text-slate-500">{subtitle}</p>}
           </div>
           {actions}
         </div>

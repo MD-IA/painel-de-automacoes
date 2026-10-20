@@ -1,5 +1,5 @@
 import clsx from "clsx";
-import { X } from "lucide-react";
+import { Inbox, Workflow, X } from "lucide-react";
 import { useEffect, type ButtonHTMLAttributes, type InputHTMLAttributes, type ReactNode } from "react";
 
 type ButtonProps = ButtonHTMLAttributes<HTMLButtonElement> & {
@@ -12,15 +12,15 @@ export function Button({ variant = "primary", size = "md", className, ...props }
     <button
       {...props}
       className={clsx(
-        "inline-flex items-center justify-center gap-2 rounded-lg text-sm font-medium transition-colors",
+        "inline-flex items-center justify-center gap-2 rounded-xl text-sm font-medium transition-all active:scale-[0.98]",
         "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2",
         "disabled:pointer-events-none disabled:opacity-50",
         size === "md" && "h-10 px-4",
         size === "sm" && "h-8 px-3 text-xs",
         size === "icon" && "h-9 w-9",
-        variant === "primary" && "bg-brand-600 text-white hover:bg-brand-700",
-        variant === "secondary" && "bg-slate-100 text-slate-800 hover:bg-slate-200",
-        variant === "outline" && "border border-slate-300 bg-white text-slate-800 hover:bg-slate-50",
+        variant === "primary" && "bg-gradient-to-b from-brand-500 to-brand-600 text-white shadow-glow hover:from-brand-600 hover:to-brand-700",
+        variant === "secondary" && "bg-slate-100 text-slate-800 hover:bg-slate-200/80",
+        variant === "outline" && "border border-slate-200 bg-white text-slate-800 shadow-sm hover:border-slate-300 hover:bg-slate-50",
         variant === "danger" && "bg-red-50 text-red-600 hover:bg-red-100",
         variant === "ghost" && "text-slate-600 hover:bg-slate-100",
         className,
@@ -34,7 +34,7 @@ export function Input({ className, ...props }: InputHTMLAttributes<HTMLInputElem
     <input
       {...props}
       className={clsx(
-        "h-10 w-full rounded-lg border border-slate-300 bg-white px-3 text-sm placeholder:text-slate-400",
+        "h-10 w-full rounded-xl border border-slate-200 bg-white px-3 text-sm shadow-sm transition placeholder:text-slate-400 hover:border-slate-300",
         "focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/20",
         className,
       )}
@@ -47,7 +47,7 @@ export function Select({ className, ...props }: React.SelectHTMLAttributes<HTMLS
     <select
       {...props}
       className={clsx(
-        "h-10 w-full rounded-lg border border-slate-300 bg-white px-3 text-sm",
+        "h-10 w-full rounded-xl border border-slate-200 bg-white px-3 text-sm shadow-sm transition hover:border-slate-300",
         "focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/20",
         className,
       )}
@@ -57,14 +57,14 @@ export function Select({ className, ...props }: React.SelectHTMLAttributes<HTMLS
 
 export function Label({ children, htmlFor }: { children: ReactNode; htmlFor?: string }) {
   return (
-    <label htmlFor={htmlFor} className="mb-1.5 block text-sm font-medium text-slate-700">
+    <label htmlFor={htmlFor} className="mb-1.5 block text-[13px] font-medium text-slate-700">
       {children}
     </label>
   );
 }
 
 export function Card({ className, children }: { className?: string; children: ReactNode }) {
-  return <div className={clsx("rounded-xl border border-slate-200 bg-white shadow-sm", className)}>{children}</div>;
+  return <div className={clsx("rounded-2xl border border-slate-200/70 bg-white shadow-card", className)}>{children}</div>;
 }
 
 export function CardHeader({ title, description, action }: { title: string; description?: string; action?: ReactNode }) {
@@ -83,11 +83,11 @@ export function Badge({ tone = "slate", children }: { tone?: "slate" | "green" |
   return (
     <span
       className={clsx(
-        "inline-flex items-center rounded-full px-2 py-0.5 text-xs font-medium",
-        tone === "slate" && "bg-slate-100 text-slate-600",
-        tone === "green" && "bg-emerald-50 text-emerald-700",
-        tone === "yellow" && "bg-amber-50 text-amber-700",
-        tone === "brand" && "bg-brand-50 text-brand-700",
+        "inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-medium ring-1 ring-inset",
+        tone === "slate" && "bg-slate-50 text-slate-600 ring-slate-200",
+        tone === "green" && "bg-emerald-50 text-emerald-700 ring-emerald-200",
+        tone === "yellow" && "bg-amber-50 text-amber-700 ring-amber-200",
+        tone === "brand" && "bg-brand-50 text-brand-700 ring-brand-100",
       )}
     >
       {children}
@@ -142,12 +142,12 @@ export function Modal({
 
   if (!open) return null;
   return (
-    <div className="fixed inset-0 z-50 flex items-start justify-center overflow-y-auto bg-slate-900/50 p-4 sm:py-10">
+    <div className="fixed inset-0 z-50 flex items-start justify-center overflow-y-auto bg-slate-900/40 p-4 backdrop-blur-sm animate-fade-in sm:py-10">
       <div className="absolute inset-0" onClick={onClose} />
       <div
         role="dialog"
         aria-modal="true"
-        className={clsx("relative w-full rounded-xl bg-white shadow-xl", wide ? "max-w-2xl" : "max-w-md")}
+        className={clsx("relative w-full animate-pop-in rounded-2xl bg-white shadow-2xl ring-1 ring-slate-900/5", wide ? "max-w-2xl" : "max-w-md")}
       >
         <div className="flex items-start justify-between gap-4 border-b border-slate-100 p-5">
           <div>
@@ -185,7 +185,7 @@ export function ConfirmModal({
           Cancelar
         </Button>
         <Button
-          className="bg-red-600 text-white hover:bg-red-700"
+          className="bg-none bg-red-600 text-white shadow-none hover:bg-red-700"
           variant="primary"
           onClick={onConfirm}
         >
@@ -199,9 +199,25 @@ export function ConfirmModal({
 export function EmptyState({ message, action }: { message: string; action?: ReactNode }) {
   return (
     <div className="flex flex-col items-center gap-4 px-6 py-14 text-center">
+      <span className="grid h-12 w-12 place-items-center rounded-2xl bg-brand-50 text-brand-600">
+        <Inbox className="h-6 w-6" />
+      </span>
       <p className="text-sm text-slate-500">{message}</p>
       {action}
     </div>
+  );
+}
+
+export function Logo({ size = "md" }: { size?: "md" | "lg" }) {
+  return (
+    <span
+      className={clsx(
+        "grid place-items-center bg-gradient-to-br from-brand-500 to-violet-600 text-white shadow-glow",
+        size === "md" ? "h-8 w-8 rounded-xl" : "h-12 w-12 rounded-2xl",
+      )}
+    >
+      <Workflow className={size === "md" ? "h-4 w-4" : "h-6 w-6"} />
+    </span>
   );
 }
 

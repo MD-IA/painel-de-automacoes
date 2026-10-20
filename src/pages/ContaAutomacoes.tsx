@@ -1,8 +1,8 @@
-import { ChevronDown, ChevronUp, Play, Save, Workflow } from "lucide-react";
+import { ChevronDown, ChevronUp, Play, Save } from "lucide-react";
 import { Fragment, useCallback, useEffect, useMemo, useState } from "react";
 import { useParams } from "react-router-dom";
 import { toast } from "sonner";
-import { Badge, Button, Card, CardHeader, Input, Label, Select, Spinner, Switch } from "../components/ui";
+import { Badge, Button, Card, CardHeader, Input, Label, Logo, Select, Spinner, Switch } from "../components/ui";
 import { supabase } from "../lib/supabase";
 import type { Automation, Prontuario, UserConfig } from "../lib/types";
 
@@ -171,16 +171,16 @@ export default function ContaAutomacoes() {
 
   return (
     <div className="min-h-screen">
-      <header className="border-b border-slate-200 bg-white">
-        <div className="mx-auto flex h-14 max-w-6xl items-center gap-2 px-4 font-semibold">
-          <span className="grid h-8 w-8 place-items-center rounded-lg bg-brand-600 text-white"><Workflow className="h-4 w-4" /></span>
+      <header className="sticky top-0 z-30 border-b border-slate-200/70 bg-white/80 backdrop-blur-xl">
+        <div className="mx-auto flex h-16 max-w-6xl items-center gap-2.5 px-4 font-semibold tracking-tight">
+          <Logo />
           Painel de Automações
         </div>
       </header>
 
-      <main className="mx-auto max-w-6xl px-4 py-8">
+      <main className="mx-auto max-w-6xl px-4 py-10">
         <div className="mb-8">
-          <h1 className="text-2xl font-bold tracking-tight">Automações da conta</h1>
+          <h1 className="text-3xl font-bold tracking-tight">Automações da conta</h1>
           <p className="mt-1 text-sm text-slate-500">Conta ID: <span className="font-mono">{contaId}</span></p>
         </div>
 
@@ -225,7 +225,7 @@ export default function ContaAutomacoes() {
               <div className="overflow-x-auto">
                 <table className="w-full text-sm">
                   <thead>
-                    <tr className="border-b border-slate-100 text-left text-xs uppercase tracking-wide text-slate-500">
+                    <tr className="border-b border-slate-100 bg-slate-50/60 text-left text-xs font-semibold uppercase tracking-wider text-slate-500">
                       <th className="px-5 py-3">Nome</th>
                       <th className="w-20 px-3 py-3 text-center">Ativa</th>
                       <th className="w-36 px-3 py-3 text-center">Ação</th>
@@ -238,7 +238,7 @@ export default function ContaAutomacoes() {
                       const url = resolveWebhook(a);
                       return (
                         <Fragment key={a.id}>
-                          <tr className="border-b border-slate-100">
+                          <tr className="border-b border-slate-100 transition-colors hover:bg-slate-50/60">
                             <td className="px-5 py-4">
                               <div className="flex flex-wrap items-center gap-2">
                                 <span className="font-medium">{a.name}</span>

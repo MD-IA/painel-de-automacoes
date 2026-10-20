@@ -1,8 +1,8 @@
-import { Loader2, Workflow } from "lucide-react";
+import { Loader2 } from "lucide-react";
 import { useEffect, useState, type FormEvent } from "react";
 import { useNavigate } from "react-router-dom";
 import { toast } from "sonner";
-import { Button, Card, Input, Label } from "../components/ui";
+import { Button, Card, Input, Label, Logo } from "../components/ui";
 import { supabase } from "../lib/supabase";
 
 const ALLOW_SIGNUP = import.meta.env.VITE_ALLOW_SIGNUP === "true";
@@ -47,12 +47,10 @@ export default function Auth() {
   };
 
   return (
-    <div className="grid min-h-screen place-items-center bg-gradient-to-br from-brand-50 via-slate-50 to-white p-4">
-      <Card className="w-full max-w-sm p-8">
+    <div className="grid min-h-screen place-items-center p-4">
+      <Card className="w-full max-w-sm p-8 shadow-xl">
         <div className="mb-6 flex flex-col items-center text-center">
-          <span className="mb-3 grid h-12 w-12 place-items-center rounded-xl bg-brand-600 text-white">
-            <Workflow className="h-6 w-6" />
-          </span>
+          <div className="mb-4"><Logo size="lg" /></div>
           <h1 className="text-xl font-bold">Sistema de Automações</h1>
           <p className="mt-1 text-sm text-slate-500">
             {mode === "login" ? "Entre para acessar o painel" : "Crie sua conta para continuar"}
